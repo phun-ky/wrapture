@@ -1,4 +1,3 @@
-/* eslint-disable import/no-unused-modules */
 import { MarkdownTheme, MarkdownThemeContext } from 'typedoc-plugin-markdown';
 
 /**

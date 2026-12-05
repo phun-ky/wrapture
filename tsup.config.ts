@@ -1,4 +1,3 @@
-/* eslint-disable import/no-unused-modules */
 import { defineConfig } from 'tsup';
 
 export default defineConfig({
