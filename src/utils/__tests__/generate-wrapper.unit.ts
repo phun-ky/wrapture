@@ -1,12 +1,13 @@
-import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import test from 'node:test';
+
 import { generateWrapper } from '../generate-wrapper.js';
 
 const testOutputDir = './.test-output';
 
-test('generateWrapper creates wrapper files', async (t) => {
+test('generateWrapper creates wrapper files', async () => {
   // Clean up previous run
   fs.rmSync(testOutputDir, { recursive: true, force: true });
   fs.mkdirSync(testOutputDir);
@@ -14,6 +15,7 @@ test('generateWrapper creates wrapper files', async (t) => {
   await generateWrapper(testOutputDir, { backend: 'webgpu' });
 
   const files = fs.readdirSync(testOutputDir);
+
   assert.ok(files.includes('wrapped.ts'), 'wrapped.ts should be generated');
   assert.ok(files.includes('wrapped.d.ts'), 'wrapped.d.ts should be generated');
 
@@ -21,6 +23,7 @@ test('generateWrapper creates wrapper files', async (t) => {
     path.join(testOutputDir, 'wrapped.ts'),
     'utf-8'
   );
+
   assert.match(
     wrapperContent,
     /loadModel/,
